@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* UK Burger Takeaway Signature Palette Variables */
+  --color-flame: #FF4A00;       /* Sizzling Flame Red-Orange */
+  --color-flame-hover: #E03E00; /* Darker Flame for button hover */
+  --color-mustard: #F59E0B;     /* Searing Griddle Amber / Mustard */
+  --color-charcoal: #0F0F12;    /* Cast-Iron Dark Charcoal */
+  --color-pickle: #16A34A;      /* Fresh Pickle & Halal Badge Green */
+  --color-brioche: #FFFDF9;     /* Warm Toasted Brioche Tone */
+}
+
+/* ── LIGHT MODE (Warm Toasted Brioche & Artisan Street Vibe) ───────── */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.008 75);         /* warm off-white parchment */
+  --foreground: oklch(0.14 0.015 45);          /* deep charcoal body text */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.14 0.015 45);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.14 0.015 45);
+  --primary: oklch(0.58 0.22 36);              /* Sizzling Flame Red-Orange #FF4A00 */
+  --primary-foreground: oklch(0.99 0 0);       /* Crisp White text on Primary */
+  --secondary: oklch(0.93 0.035 75);           /* Warm toasted amber cream */
+  --secondary-foreground: oklch(0.25 0.05 45);
+  --muted: oklch(0.95 0.01 75);
+  --muted-foreground: oklch(0.46 0.03 50);
+  --accent: oklch(0.93 0.04 70);
+  --accent-foreground: oklch(0.2 0.06 40);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.90 0.015 70);
+  --input: oklch(0.90 0.015 70);
+  --ring: oklch(0.58 0.22 36);
+  --chart-1: oklch(0.58 0.22 36);
+  --chart-2: oklch(0.72 0.18 70);
+  --chart-3: oklch(0.60 0.15 145);
+  --chart-4: oklch(0.40 0.08 240);
+  --chart-5: oklch(0.30 0.04 40);
+  --sidebar: oklch(0.985 0.008 75);
+  --sidebar-foreground: oklch(0.14 0.015 45);
+  --sidebar-primary: oklch(0.58 0.22 36);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.93 0.035 75);
+  --sidebar-accent-foreground: oklch(0.2 0.06 40);
+  --sidebar-border: oklch(0.90 0.015 70);
+  --sidebar-ring: oklch(0.58 0.22 36);
+}
+
+/* ── DARK MODE (Cast-Iron Flat Top & Neon Smash Burger Vibe) ───────── */
+.dark {
+  --background: oklch(0.11 0.006 45);          /* #0F0F12 Cast-Iron Griddle */
+  --foreground: oklch(0.985 0 0);              /* Pure Crisp White text */
+  --card: oklch(0.15 0.008 45);                /* #18181D elevated card background */
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.15 0.008 45);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.64 0.23 38);              /* Electric Sizzling Flame #FF5722 */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.015 45);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.18 0.01 45);
+  --muted-foreground: oklch(0.68 0.02 50);
+  --accent: oklch(0.24 0.02 45);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --border: oklch(0.24 0.01 45);
+  --input: oklch(0.24 0.01 45);
+  --ring: oklch(0.64 0.23 38);
+  --chart-1: oklch(0.64 0.23 38);
+  --chart-2: oklch(0.78 0.17 75);
+  --chart-3: oklch(0.65 0.17 145);
+  --chart-4: oklch(0.55 0.12 240);
+  --chart-5: oklch(0.40 0.08 40);
+  --sidebar: oklch(0.13 0.006 45);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.64 0.23 38);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.20 0.015 45);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.24 0.01 45);
+  --sidebar-ring: oklch(0.64 0.23 38);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-slow 4.5s ease-in-out 1.5s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.dark .glass-card {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-pill {
+  background: rgba(26, 26, 32, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
