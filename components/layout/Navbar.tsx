@@ -181,14 +181,8 @@ export function Navbar() {
           {/* Mobile Hamburger Trigger */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-xl border-border shrink-0"
-                  aria-label="Open Mobile Menu"
-                />
-              }
+              className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-border bg-card hover:bg-muted text-foreground flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-xs"
+              aria-label="Open Mobile Menu"
             >
               <MenuIcon className="w-5 h-5" />
             </SheetTrigger>
