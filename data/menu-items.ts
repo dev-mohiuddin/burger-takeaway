@@ -1,4 +1,5 @@
 import { MenuItem } from "@/types/menu";
+import { formatCurrency } from "@/lib/utils";
 
 export const MENU_ITEMS: MenuItem[] = [
   // ── BURGERS ──
@@ -206,7 +207,7 @@ export const MENU_ITEMS: MenuItem[] = [
       "2 x The Sizzling Smash Beasts + 1 x Mega Loaded Fries + 2 x Craft Biscoff Shakes + 2 Signature Dips. Perfect for movie night.",
     calories: "2400 kcal (for 2)",
     badge: "Date Night Special",
-    dietary: ["Feeds 2", "Save £7.50"],
+    dietary: ["Feeds 2", `Save ${formatCurrency(7.50)}`],
     image: "https://images.unsplash.com/photo-1610614819513-58e34989848b?w=800&auto=format&fit=crop&q=80",
     rating: 4.9,
     reviewCount: 380,

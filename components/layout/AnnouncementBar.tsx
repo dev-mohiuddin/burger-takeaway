@@ -2,6 +2,7 @@
 
 import React from "react";
 import { BadgePercent, ShieldCheck } from "lucide-react";
+import { formatCurrency } from "@/lib/utils";
 
 export function AnnouncementBar() {
   return (
@@ -18,7 +19,7 @@ export function AnnouncementBar() {
         <span>100% Halal Certified British Beef</span>
       </div>
       <span className="hidden lg:inline opacity-60">•</span>
-      <span className="hidden lg:inline opacity-95">FREE Delivery on orders over £15</span>
+      <span className="hidden lg:inline opacity-95">FREE Delivery on orders over {formatCurrency(15)}</span>
     </div>
   );
 }

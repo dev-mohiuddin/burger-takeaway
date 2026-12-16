@@ -45,9 +45,9 @@ export function BurgerCustomizerModal() {
     // Patty
     const pattyName =
       selectedPatty === "triple"
-        ? "Triple Smash (+£2.75)"
+        ? `Triple Smash (+${formatCurrency(2.75)})`
         : selectedPatty === "quad"
-        ? "Quad Monster (+£4.95)"
+        ? `Quad Monster (+${formatCurrency(4.95)})`
         : "Double Smash (Standard)";
     modifiers.push({
       groupId: "patty",
@@ -73,7 +73,7 @@ export function BurgerCustomizerModal() {
         groupId: "extra-cheese",
         groupTitle: "Extras",
         optionId: "extra-cheese",
-        optionName: "Extra Melted Cheddar (+£0.95)",
+        optionName: `Extra Melted Cheddar (+${formatCurrency(0.95)})`,
         price: 0.95,
       });
     }
@@ -82,7 +82,7 @@ export function BurgerCustomizerModal() {
         groupId: "extra-bacon",
         groupTitle: "Extras",
         optionId: "extra-bacon",
-        optionName: "Crispy Halal Beef Bacon (+£1.75)",
+        optionName: `Crispy Halal Beef Bacon (+${formatCurrency(1.75)})`,
         price: 1.75,
       });
     }
@@ -91,7 +91,7 @@ export function BurgerCustomizerModal() {
         groupId: "meal-deal",
         groupTitle: "Upgrade",
         optionId: "meal-deal",
-        optionName: "Meal Deal (Skin-on Fries + Can of Soda) (+£3.50)",
+        optionName: `Meal Deal (Skin-on Fries + Can of Soda) (+${formatCurrency(3.50)})`,
         price: 3.5,
       });
     }
@@ -161,7 +161,7 @@ export function BurgerCustomizerModal() {
                 }`}
               >
                 <span className="block text-xs font-bold">Triple</span>
-                <span className="block text-[10px] text-primary font-bold">+£2.75</span>
+                <span className="block text-[10px] text-primary font-bold">+{formatCurrency(2.75)}</span>
               </button>
               <button
                 type="button"
@@ -173,7 +173,7 @@ export function BurgerCustomizerModal() {
                 }`}
               >
                 <span className="block text-xs font-bold">Quad Monster</span>
-                <span className="block text-[10px] text-primary font-bold">+£4.95</span>
+                <span className="block text-[10px] text-primary font-bold">+{formatCurrency(4.95)}</span>
               </button>
             </div>
           </div>
@@ -228,7 +228,7 @@ export function BurgerCustomizerModal() {
                   />
                   <span className="text-xs font-bold text-foreground">Extra Melted Cheddar Slice</span>
                 </div>
-                <span className="text-xs font-extrabold text-primary">+£0.95</span>
+                <span className="text-xs font-extrabold text-primary">+{formatCurrency(0.95)}</span>
               </label>
 
               <label className="flex items-center justify-between p-3 rounded-xl border border-border bg-background cursor-pointer hover:border-primary/50 transition-colors">
@@ -241,7 +241,7 @@ export function BurgerCustomizerModal() {
                   />
                   <span className="text-xs font-bold text-foreground">Crispy Smoked Halal Beef Bacon</span>
                 </div>
-                <span className="text-xs font-extrabold text-primary">+£1.75</span>
+                <span className="text-xs font-extrabold text-primary">+{formatCurrency(1.75)}</span>
               </label>
             </div>
           </div>
@@ -265,7 +265,7 @@ export function BurgerCustomizerModal() {
                   </span>
                 </div>
               </div>
-              <span className="text-xs font-extrabold text-primary">+£3.50</span>
+              <span className="text-xs font-extrabold text-primary">+{formatCurrency(3.50)}</span>
             </label>
           </div>
         </div>

@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState } from "react";
 import { MenuItem } from "@/types/menu";
 import { CartItem, SelectedModifier, OrderType } from "@/types/cart";
 import { toast } from "sonner";
+import { formatCurrency } from "@/lib/utils";
 
 interface CartContextType {
   items: CartItem[];
@@ -88,7 +89,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
 
     toast.success(`Added ${menuItem.name} to basket!`, {
-      description: `${quantity}x • £${(unitTotal * quantity).toFixed(2)}`,
+      description: `${quantity}x • ${formatCurrency((unitTotal * quantity))}`,
     });
   };
 

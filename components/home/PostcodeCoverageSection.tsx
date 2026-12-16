@@ -2,6 +2,7 @@ import React from "react";
 import { MapPin, Bike, Clock, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { siteConfig } from "@/config/site";
+import { formatCurrency } from "@/lib/utils";
 
 export function PostcodeCoverageSection() {
   const coveredZones = [
@@ -47,10 +48,10 @@ export function PostcodeCoverageSection() {
             <Bike className="w-8 h-8 text-primary shrink-0" />
             <div>
               <h4 className="font-bold text-sm text-foreground">
-                Free UK Express Delivery on Orders £15+
+                Free UK Express Delivery on Orders {formatCurrency(15)}+
               </h4>
               <p className="text-xs text-muted-foreground">
-                Under £15? Standard delivery is just £2.50. Collection is always free with zero minimum spend.
+                Under {formatCurrency(15)}? Standard delivery is just {formatCurrency(2.50)}. Collection is always free with zero minimum spend.
               </p>
             </div>
           </div>
