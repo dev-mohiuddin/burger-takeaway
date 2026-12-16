@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Oswald } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { StripExtensionAttrs } from "@/components/utility/strip-extension-attrs";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -43,7 +44,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${oswaldDisplay.variable} antialiased`}
     >
-      <body className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-primary-foreground transition-colors duration-200">
+      <body
+        suppressHydrationWarning className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-primary-foreground transition-colors duration-200">
+        <StripExtensionAttrs />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
